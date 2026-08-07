@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/authdb?sslmode=require
+#    username: punya
+#    password: GrandMaster
+#    driver-class-name: org.postgresql.Driver
+  datasource:
+    url: jdbc:h2:file:./data/hospitaldb
+    username: sa
+    password: punya
+    driver-class-name: org.h2.Driver
+    h2:
+      console:
+        enabled: true
+        path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+#      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  mail:
+    host: smtp.mailtrap.io  # or smtp.gmail.com for Gmail
+    port: 2525              # 587 for Gmail with TLS
+    username: YOUR_EMAIL_USERNAME
+    password: YOUR_EMAIL_PASSWORD
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+jwt:
+  secret: YOUR_JWT_SECRET_KEY_MINIMUM_256_BITS_LONG_FOR_HS256_ALGORITHM
+  expiration: 86400000  # 24 hours in milliseconds
